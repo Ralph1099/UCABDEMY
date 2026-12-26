@@ -1,0 +1,90 @@
+[
+  {
+    "archivo": "regla-de-la-cadena.mp4",
+    "codigo": "FING-02003",
+    "tema": "Regla de la cadena",
+    "titulo": "Regla de la cadena paso a paso",
+    "descripcion": "Cómo derivar una función que está dentro de otra, con dos ejemplos y el error más común."
+  },
+  {
+    "archivo": "limites-cero-sobre-cero.mp4",
+    "codigo": "FING-02003",
+    "tema": "Límites",
+    "titulo": "Límites que dan 0/0: factorizar y cancelar",
+    "descripcion": "Qué significa que un límite sea indeterminado y cómo resolverlo factorizando."
+  },
+  {
+    "archivo": "derivada-por-definicion.mp4",
+    "codigo": "FING-02003",
+    "tema": "Concepto de derivada",
+    "titulo": "La derivada por definición",
+    "descripcion": "Qué representa la derivada y cómo calcularla con el límite, usando x² como ejemplo."
+  },
+  {
+    "archivo": "ciclos-for-y-while.mp4",
+    "codigo": "FING-02008",
+    "tema": "Ciclos",
+    "titulo": "Ciclos: cuándo usar for y cuándo while",
+    "descripcion": "Un ejemplo de cada ciclo y cómo evitar un ciclo infinito. El código está en Python."
+  },
+  {
+    "archivo": "mayor-de-un-arreglo.mp4",
+    "codigo": "FING-02008",
+    "tema": "Arreglos",
+    "titulo": "Encontrar el mayor elemento de un arreglo",
+    "descripcion": "Recorrer un arreglo y quedarse con el valor más grande, sin caer en el error de empezar en cero."
+  },
+  {
+    "archivo": "factorizar-trinomios.mp4",
+    "codigo": "FING-02002",
+    "tema": "Productos notables y factorización",
+    "titulo": "Factorizar trinomios de la forma x² + bx + c",
+    "descripcion": "El método de los dos números, con signos positivos y negativos, y cómo comprobar el resultado."
+  },
+  {
+    "archivo": "tabla-de-la-condicional.mp4",
+    "codigo": "FING-02009",
+    "tema": "Tablas de verdad",
+    "titulo": "La condicional: tabla de verdad y contrarrecíproca",
+    "descripcion": "Por qué la condicional solo es falsa en un caso y a qué expresiones equivale."
+  },
+  {
+    "archivo": "recursividad-factorial.mp4",
+    "codigo": "INFO-02001",
+    "tema": "Recursividad",
+    "titulo": "Recursividad con el factorial",
+    "descripcion": "Las dos partes de una función recursiva y qué pasa si falta el caso base."
+  },
+  {
+    "archivo": "intro-calculo-integral.mp4",
+    "codigo": "FING-02004",
+    "tema": "",
+    "titulo": "Qué vas a ver en Cálculo Integral",
+    "descripcion": "De qué trata la materia y qué repasar de Cálculo Diferencial antes de la primera clase.",
+    "introductorio": true
+  },
+  {
+    "archivo": "intro-fisica-general.mp4",
+    "codigo": "FING-02015",
+    "tema": "",
+    "titulo": "Qué vas a ver en Física General",
+    "descripcion": "De qué trata la materia y qué matemática conviene tener fresca.",
+    "introductorio": true
+  },
+  {
+    "archivo": "intro-programacion-orientada-a-objetos.mp4",
+    "codigo": "INFO-02003",
+    "tema": "",
+    "titulo": "Qué vas a ver en Programación Orientada a Objetos",
+    "descripcion": "La idea de clase y objeto con un ejemplo corto, y qué repasar antes de empezar.",
+    "introductorio": true
+  },
+  {
+    "archivo": "intro-contabilidad-financiera.mp4",
+    "codigo": "FACE-00024",
+    "tema": "",
+    "titulo": "Qué vas a ver en Contabilidad Financiera",
+    "descripcion": "La ecuación contable con un ejemplo, para llegar con la idea principal a la primera clase.",
+    "introductorio": true
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "name": "@ucabdemy/web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preparar": "node preparar-pizarra.mjs",
+    "dev": "npm run preparar && next dev -p 3100",
+    "dev:https": "npm run preparar && next dev -p 3100 --experimental-https",
+    "compilar": "npm run preparar && next build",
+    "iniciar": "next start -p 3100",
+    "tipos": "next typegen && tsc --noEmit",
+    "lint": "eslint src pruebas",
+    "prueba": "vitest run",
+    "prueba:e2e": "playwright test",
+    "diagramas": "node herramientas/diagramas.mjs",
+    "capturas": "node herramientas/capturas.mjs"
+  },
+  "dependencies": {
+    "@excalidraw/excalidraw": "^0.18.1",
+    "@fontsource-variable/jost": "^5.3.1",
+    "@fontsource-variable/source-sans-3": "^5.3.2",
+    "clsx": "^2.1.1",
+    "jspdf": "^4.2.1",
+    "katex": "^0.19.1",
+    "lucide-react": "^1.96.0",
+    "mathjax-full": "^3.2.2",
+    "next": "16.5.3",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "rehype-katex": "^7.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "swr": "^2.5.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "16.5.3",
+    "mermaid": "^11.17.2",
+    "tailwindcss": "^4.3.5",
+    "vitest": "^5.1.2"
+  }
+}

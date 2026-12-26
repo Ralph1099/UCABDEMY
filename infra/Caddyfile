@@ -1,0 +1,17 @@
+# Puerta de entrada del servidor: pone HTTPS y reparte entre la web y la API.
+# Caddy pide y renueva solo el certificado del dominio. Con DOMINIO=localhost usa uno propio, para probar.
+{$DOMINIO:localhost} {
+	# Las respuestas del asistente llegan palabra por palabra: comprimirlas las retendría.
+	@comprimible not path /api/asistente/preguntas
+	encode @comprimible zstd gzip
+
+	@api path /api/* /ws/*
+	reverse_proxy @api api:4000
+
+	reverse_proxy web:3100
+
+	header -Server
+	# El navegador recuerda que este sitio solo se abre con HTTPS. En localhost estorbaría a otros programas.
+	@publico not host localhost
+	header @publico Strict-Transport-Security "max-age=31536000"
+}

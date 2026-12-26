@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.next/
+.env
+.env.local
+*.tsbuildinfo
+next-env.d.ts
+apps/api/modelos/
+apps/api/temporal/
+apps/web/public/pizarra/
+apps/web/certificates/
+apps/web/test-results/
+apps/web/playwright-report/
+.DS_Store
+Thumbs.db
+respaldos/

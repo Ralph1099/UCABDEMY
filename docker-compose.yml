@@ -1,0 +1,85 @@
+# Servicios de apoyo para desarrollo. La API, el trabajador y la web corren con npm (ver README).
+# Todos los puertos se publican solo en esta máquina, salvo TURN, que debe ser alcanzable desde la red.
+name: ucabdemy
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ucabdemy
+      POSTGRES_PASSWORD: ${POSTGRES_CLAVE:-ucabdemy}
+      POSTGRES_DB: ucabdemy
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - datos_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ucabdemy -d ucabdemy"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Almacenamiento de objetos compatible con S3 (videos, documentos, grabaciones).
+  almacen:
+    image: chrislusf/seaweedfs:4.59
+    restart: unless-stopped
+    command: server -dir=/data -s3 -s3.port=8333 -ip.bind=0.0.0.0 -master.volumeSizeLimitMB=1024 -volume.max=0
+    environment:
+      AWS_ACCESS_KEY_ID: ${S3_CLAVE_ACCESO:-ucabdemy}
+      AWS_SECRET_ACCESS_KEY: ${S3_CLAVE_SECRETA:-ucabdemy-local}
+    ports:
+      - "127.0.0.1:8333:8333"
+    volumes:
+      - datos_almacen:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8333/healthz || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Buzón de prueba: recibe todos los correos del sistema. Se ven en http://localhost:8025
+  correo:
+    image: axllent/mailpit:v1.35
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+
+  # Retransmite el audio y el video cuando un cortafuegos impide la conexión directa.
+  turn:
+    image: coturn/coturn:4.19.2-alpine
+    restart: unless-stopped
+    command:
+      - --listening-port=3478
+      - --min-port=49160
+      - --max-port=49200
+      - --external-ip=${TURN_IP_EXTERNA:-127.0.0.1}
+      - --use-auth-secret
+      - --static-auth-secret=${TURN_SECRETO:-turn-secreto-local}
+      - --realm=ucabdemy
+      - --fingerprint
+      - --no-tls
+      - --log-file=stdout
+    ports:
+      - "3478:3478/tcp"
+      - "3478:3478/udp"
+      - "49160-49200:49160-49200/udp"
+
+  # Modelo de lenguaje abierto, opcional: docker compose --profile ia up -d
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ia"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:11435:11434"
+    environment:
+      # De fábrica lee 4096 tokens y recorta lo anterior: en una conversación larga perdería las instrucciones.
+      OLLAMA_CONTEXT_LENGTH: "8192"
+    volumes:
+      - datos_ollama:/root/.ollama
+
+volumes:
+  datos_postgres:
+  datos_almacen:
+  datos_ollama:

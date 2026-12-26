@@ -1,0 +1,16 @@
+[
+  {
+    "archivo": "guia-de-derivadas.pdf",
+    "codigo": "FING-02003",
+    "tema": "Reglas de derivación",
+    "titulo": "Guía de derivadas: reglas y ejercicios resueltos",
+    "descripcion": "Tabla de reglas, cuatro ejercicios resueltos y cuatro propuestos con respuesta."
+  },
+  {
+    "archivo": "guia-de-condicionales-y-ciclos.pdf",
+    "codigo": "FING-02008",
+    "tema": "Condicionales",
+    "titulo": "Guía de condicionales y ciclos",
+    "descripcion": "Condicionales, contadores, acumuladores y prueba de escritorio, con ejercicios."
+  }
+]

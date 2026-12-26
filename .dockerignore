@@ -1,0 +1,14 @@
+# Lo que no debe entrar en las imágenes: secretos, dependencias de esta máquina y archivos generados.
+**/node_modules
+**/.next
+**/dist
+**/*.tsbuildinfo
+**/test-results
+**/playwright-report
+.env*
+.git
+docs
+apps/api/modelos
+apps/api/temporal
+apps/web/public/pizarra
+respaldos

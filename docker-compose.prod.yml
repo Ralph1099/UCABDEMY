@@ -1,0 +1,74 @@
+# Instalación en un servidor: todo corre en contenedores y Caddy pone HTTPS.
+# Se usa junto con docker-compose.yml. Lo más cómodo es dejar esta línea en .env:
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.prod.yml
+# y encender todo con:  docker compose up -d --build     (pasos completos en docs/manual-del-sistema.md)
+
+x-api: &api
+  image: ucabdemy-api
+  restart: unless-stopped
+  env_file: .env
+  environment:
+    ENTORNO: produccion
+    NODE_ENV: production
+    URL_WEB: https://${DOMINIO:?Falta DOMINIO en .env}
+    DATABASE_URL: postgres://ucabdemy:${POSTGRES_CLAVE:?Falta POSTGRES_CLAVE en .env}@postgres:5432/ucabdemy
+    S3_URL: http://almacen:8333
+    # Hilos para cifrar contraseñas: con más, entra más gente a la vez sin esperar.
+    UV_THREADPOOL_SIZE: 8
+  volumes:
+    - datos_modelos:/app/apps/api/modelos
+  depends_on:
+    postgres: { condition: service_healthy }
+    almacen: { condition: service_healthy }
+
+services:
+  api:
+    <<: *api
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/api/salud').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+      retries: 6
+
+  trabajador:
+    <<: *api
+    command: ["node", "--import", "tsx", "src/trabajador.ts"]
+    # Convertir y transcribir usa todo el procesador: así cede el paso a las salas y a las páginas.
+    cpu_shares: 256
+    depends_on:
+      api: { condition: service_healthy }
+
+  web:
+    image: ucabdemy-web
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      DOMINIO: ${DOMINIO}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./infra/Caddyfile:/etc/caddy/Caddyfile:ro
+      - datos_caddy:/data
+    depends_on:
+      api: { condition: service_healthy }
+      web: { condition: service_started }
+
+  # El servidor envía correos de verdad: el buzón de prueba solo se enciende si se pide.
+  correo:
+    profiles: ["pruebas"]
+
+volumes:
+  datos_modelos:
+  datos_caddy:

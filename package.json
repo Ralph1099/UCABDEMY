@@ -1,0 +1,45 @@
+{
+  "name": "ucabdemy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plataforma integral de acompañamiento académico con tutorías en línea, videos educativos e inteligencia artificial",
+  "type": "module",
+  "workspaces": ["apps/api", "apps/web"],
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "instalar": "node infra/instalar.mjs",
+    "infra": "docker compose up -d --wait",
+    "infra:parar": "docker compose stop",
+    "dev": "concurrently -k -n api,trabajador,web -c green,yellow,cyan \"npm:dev:api\" \"npm:dev:trabajador\" \"npm:dev:web\"",
+    "dev:api": "npm run dev -w apps/api",
+    "dev:trabajador": "npm run dev:trabajador -w apps/api",
+    "dev:web": "npm run dev -w apps/web",
+    "bd:migrar": "npm run bd:migrar -w apps/api",
+    "bd:semilla": "npm run bd:semilla -w apps/api",
+    "bd:demo": "npm run bd:demo -w apps/api --",
+    "crear-admin": "npm run crear-admin -w apps/api --",
+    "borrar-cuenta": "npm run borrar-cuenta -w apps/api --",
+    "modelos": "npm run modelos -w apps/api",
+    "evaluar": "npm run evaluar -w apps/api --",
+    "medir-busqueda": "npm run medir-busqueda -w apps/api --",
+    "compilar": "npm run compilar -w apps/web",
+    "iniciar": "concurrently -k -n api,trabajador,web -c green,yellow,cyan \"npm run iniciar -w apps/api\" \"npm run iniciar:trabajador -w apps/api\" \"npm run iniciar -w apps/web\"",
+    "tipos": "npm run tipos -w apps/api && npm run tipos -w apps/web",
+    "lint": "npm run lint -w apps/web",
+    "prueba": "npm run prueba -w apps/api && npm run prueba -w apps/web",
+    "prueba:e2e": "npm run prueba:e2e -w apps/web --",
+    "prueba:carga": "npm run prueba:carga -w apps/api --",
+    "modelo-de-prueba": "npm run modelo-de-prueba -w apps/api",
+    "documentar": "npm run documentar -w apps/api",
+    "diagramas": "npm run diagramas -w apps/web",
+    "capturas": "npm run capturas -w apps/web --"
+  },
+  "overrides": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "typescript": "5.9.3"
+  }
+}

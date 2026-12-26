@@ -1,0 +1,80 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/jost/wght.css';
+@import '@fontsource-variable/source-sans-3/wght.css';
+
+@theme {
+  --font-titulo: 'Jost Variable', 'Century Gothic', sans-serif;
+  --font-cuerpo: 'Source Sans 3 Variable', 'Segoe UI', sans-serif;
+  --font-mono: Consolas, 'Cascadia Mono', Menlo, monospace;
+
+  /* Los tres colores de la universidad y sus tonos de apoyo */
+  --color-verde: #0b5d3b;
+  --color-verde-osc: #07452b;
+  --color-verde-claro: #e4f0ea;
+  --color-amarillo: #f2b91d;
+  --color-amarillo-osc: #7a5700;
+  --color-amarillo-claro: #fdf2cf;
+  --color-azul: #2f9fd0;
+  --color-azul-osc: #14618a;
+  --color-azul-claro: #e2f1f8;
+
+  /* Gráficos: el verde de marca es demasiado oscuro para distinguirse como serie, así que se usa uno más claro */
+  --color-serie: #1c7d53;
+  --color-rampa-1: #8fc0a8;
+  --color-rampa-2: #5ba280;
+  --color-rampa-3: #2b815a;
+  --color-rampa-4: #0b5d3b;
+
+  --color-rojo: #b3261e;
+  --color-rojo-claro: #fbe8e6;
+  --color-tinta: #14231c;
+  --color-gris: #53645b;
+  --color-linea: #d5dfd9;
+  --color-fondo: #f5f8f6;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--color-fondo);
+    color: var(--color-tinta);
+    font-family: var(--font-cuerpo);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-titulo);
+    font-weight: 600;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  button:not(:disabled), select, summary, label:has(input[type='checkbox'], input[type='radio']) { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-azul); outline-offset: 2px; }
+  mark { background: var(--color-amarillo-claro); color: inherit; box-shadow: inset 0 -2px 0 var(--color-amarillo); }
+  dialog::backdrop { background: rgb(7 32 21 / 0.55); }
+}
+
+/* Texto con formato que escribe el asistente */
+@layer components {
+  .texto-rico > * + * { margin-top: 0.7em; }
+  .texto-rico ul { list-style: disc; padding-left: 1.3em; }
+  .texto-rico ol { list-style: decimal; padding-left: 1.5em; }
+  .texto-rico li + li { margin-top: 0.25em; }
+  .texto-rico code { font-family: var(--font-mono); font-size: 0.9em; background: var(--color-fondo); padding: 0.1em 0.3em; border-radius: 3px; }
+  .texto-rico pre { background: var(--color-fondo); border-left: 4px solid var(--color-azul); padding: 0.8em 1em; overflow-x: auto; }
+  .texto-rico pre code { background: none; padding: 0; }
+  .texto-rico table { border-collapse: collapse; display: block; overflow-x: auto; }
+  .texto-rico :is(th, td) { border: 1px solid var(--color-linea); padding: 0.3em 0.7em; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.2em 0; }
+}
+
+/* De Excalidraw sobran su biblioteca, el contador de personas y las pistas, que vienen a medio traducir */
+.pizarra .excalidraw :is(.sidebar-trigger, .UserList, .HintViewer) { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
